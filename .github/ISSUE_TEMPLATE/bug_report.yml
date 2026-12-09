@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: install_type
+    attributes:
+      label: Installation type
+      options:
+        - Home Assistant OS
+        - Home Assistant Container
+        - Home Assistant Supervised
+        - Home Assistant Core
+    validations:
+      required: true
+  - type: input
+    id: headcount_version
+    attributes:
+      label: HeadCount version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Camera brand and Home Assistant camera integration
+      placeholder: "Reolink E1 Pro, Reolink integration"
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware and detection time
+      description: The machine Home Assistant runs on, and the `detection_time_ms` attribute of the sensor.
+      placeholder: "Raspberry Pi 5, about 3500 ms on Accurate"
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics and logs
+      description: Settings > Devices & services > HeadCount > three dots > Download diagnostics, and any related log lines. Do not attach camera images of people without their consent.
+      render: text

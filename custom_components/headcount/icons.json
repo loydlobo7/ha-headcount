@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "people_count": {
+        "default": "mdi:account-group"
+      }
+    }
+  }
+}

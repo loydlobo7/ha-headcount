@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Tool caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local settings and logs
+.env
+*.log
+
+# Model sources and evaluation material (photos, drawn boxes) stay out of the repo.
+# README screenshots go in docs/.
+*.onnx
+out/
+images/

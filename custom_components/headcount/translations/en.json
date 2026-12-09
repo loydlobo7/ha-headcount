@@ -1,0 +1,68 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "The people counter is already set up. It covers every camera automatically."
+    },
+    "step": {
+      "user": {
+        "title": "HeadCount",
+        "description": "Adds a people count sensor to every camera, on the camera's own device page. Detection runs locally on your Home Assistant; no images leave it. You can exclude cameras and adjust detection afterwards in the integration's options."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "People counter options",
+        "data": {
+          "detail": "Detection detail",
+          "min_score": "Detection confidence",
+          "excluded_cameras": "Cameras to skip"
+        },
+        "data_description": {
+          "detail": "How closely each snapshot is examined. Higher detail finds smaller, more distant people, which matters for groups of more than about 10, but takes longer. If the sensor's detection time is close to 10 seconds, choose a lower level.",
+          "min_score": "How sure the detector must be before it counts a person. Lower finds more people but may count things that are not people; higher misses more people.",
+          "excluded_cameras": "These cameras get no people count sensor."
+        }
+      }
+    }
+  },
+  "selector": {
+    "detail": {
+      "options": {
+        "fast": "Fast: small groups, quickest",
+        "balanced": "Balanced: medium groups",
+        "accurate": "Accurate: crowds, slowest"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "people_count": {
+        "name": "People count",
+        "state_attributes": {
+          "camera": {
+            "name": "Camera"
+          },
+          "detection_time_ms": {
+            "name": "Detection time (ms)"
+          },
+          "detections": {
+            "name": "Detections"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "model_load_failed": {
+      "message": "The people detection model could not be loaded: {error}"
+    },
+    "snapshot_failed": {
+      "message": "Could not get a snapshot from {camera}: {error}"
+    },
+    "detection_failed": {
+      "message": "People detection failed for {camera}: {error}"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Only for the tools/ scripts (model conversion and evaluation), not for Home Assistant.
+numpy
+onnx
+onnxruntime
+pillow
